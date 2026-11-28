@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@layer utilities {
+  /* Leaflet custom map markers styling */
+  .bus-marker-pulse {
+    position: relative;
+  }
+  .bus-marker-pulse::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border-radius: 9999px;
+    background-color: rgba(16, 185, 129, 0.35);
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+  
+  .bus-marker-single-pulse::after {
+    background-color: rgba(245, 158, 11, 0.35);
+  }
+}
+
+/* Ensure Leaflet container z-indexes stay under app modals */
+.leaflet-pane {
+  z-index: 10 !important;
+}
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 20 !important;
+}
